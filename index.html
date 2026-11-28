@@ -113,89 +113,98 @@
     </section>
 
 
-    <!-- DASHBOARD TABUGAN -->
-    <section id="dashboardPage" class="hidden">
-        <div class="header">
+    <!-- APLIKASI TABUNGAN -->
+    <section id="appPage" class="hidden">
+        <header class="app-header">
             <div>
                 <h1>Tabungan Biru</h1>
-                <p>Halo, <span id="welcomeUser"></span>!</p>
+                <p id="headerGreeting">Kelola tabunganmu dengan mudah.</p>
             </div>
-            <button class="danger" onclick="logout()">Logout</button>
-        </div>
-
-        <div class="stats">
-            <div class="stat">
-                <p>Total Saldo</p>
-                <h2 id="balance">Rp0</h2>
+            <div class="menu-area">
+                <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+                <nav id="sideMenu" class="side-menu hidden" aria-label="Navigasi utama">
+                    <button type="button" class="menu-item" data-view="profileView">👤 <span>Profil</span></button>
+                    <button type="button" class="menu-item" data-view="dashboardView">▦ <span>Dasbor</span></button>
+                    <button type="button" class="menu-item" data-view="targetView">◎ <span>Target Tabungan</span></button>
+                    <button type="button" class="menu-item" data-view="statementView">▤ <span>Statement</span></button>
+                </nav>
             </div>
-            <div class="stat">
-                <p>Total Pemasukan</p>
-                <h2 class="income" id="totalIncome">Rp0</h2>
+        </header>
+
+        <section id="dashboardView" class="app-view">
+            <div class="stats">
+                <div class="stat"><p>Total Saldo</p><h2 id="balance">Rp0</h2></div>
+                <div class="stat"><p>Total Pemasukan</p><h2 class="income" id="totalIncome">Rp0</h2></div>
+                <div class="stat"><p>Total Pengeluaran</p><h2 class="expense" id="totalExpense">Rp0</h2></div>
             </div>
-            <div class="stat">
-                <p>Total Pengeluaran</p>
-                <h2 class="expense" id="totalExpense">Rp0</h2>
+            <div class="card">
+                <h2>Tambah Transaksi</h2>
+                <form id="transactionForm">
+                    <select id="transactionType" required><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select>
+                    <input type="text" id="transactionName" placeholder="Nama transaksi" maxlength="100" required>
+                    <input type="number" id="transactionAmount" placeholder="Nominal (Rp)" min="1" step="1" required>
+                    <label for="transactionDate">Tanggal dan waktu transaksi</label>
+                    <input type="datetime-local" id="transactionDate" required>
+                    <button type="submit">Simpan Transaksi</button>
+                </form>
+                <div id="transactionMessage" class="message" role="status"></div>
             </div>
-        </div>
-
-        <div class="card">
-            <h2>Tambah Transaksi</h2>
-
-            <form id="transactionForm">
-                <select id="transactionType" required>
-                    <option value="income">Pemasukan</option>
-                    <option value="expense">Pengeluaran</option>
-                </select>
-
-                <input
-                    type="text"
-                    id="transactionName"
-                    placeholder="Nama transaksi"
-                    maxlength="100"
-                    required
-                >
-
-                <input
-                    type="number"
-                    id="transactionAmount"
-                    placeholder="Nominal (Rp)"
-                    min="1"
-                    step="1"
-                    required
-                >
-
-                <input type="date" id="transactionDate" required>
-
-                <button type="submit">Simpan Transaksi</button>
-            </form>
-
-            <div id="transactionMessage" class="message" role="status"></div>
-        </div>
-
-        <div class="card">
-            <h2>Riwayat Transaksi</h2>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Tanggal</th>
-                            <th>Transaksi</th>
-                            <th>Jenis</th>
-                            <th>Nominal</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="transactionList"></tbody>
-                </table>
+            <div class="card">
+                <h2>Transaksi Terbaru</h2>
+                <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Transaksi</th><th>Jenis</th><th>Nominal</th><th>Aksi</th></tr></thead><tbody id="transactionList"></tbody></table></div>
+                <p id="emptyMessage" class="empty">Belum ada transaksi.</p>
             </div>
+        </section>
 
-            <p id="emptyMessage" class="empty">
-                Belum ada transaksi.
-            </p>
-        </div>
+        <section id="profileView" class="app-view hidden">
+            <div class="card profile-card">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <h2>Profil Pengguna</h2>
+                <p>Informasi akun Tabungan Biru kamu.</p>
+                <div class="profile-detail"><span>Username</span><strong id="profileUsername">-</strong></div>
+                <div class="profile-detail"><span>Status akun</span><strong class="income">Aktif</strong></div>
+                <button type="button" class="danger logout-profile" onclick="logout()">Logout</button>
+            </div>
+        </section>
+
+        <section id="targetView" class="app-view hidden">
+            <div class="card">
+                <div class="target-heading"><div><h2>Target Tabungan</h2><p>Tentukan target yang ingin kamu capai. Progres dihitung dari saldo saat ini.</p></div><button type="button" id="addTargetBtn" class="add-target-btn" aria-expanded="false" aria-controls="targetForm">＋</button></div>
+                <form id="targetForm" class="hidden">
+                    <label for="targetName">Nama target</label>
+                    <input type="text" id="targetName" maxlength="60" placeholder="Contoh: Beli laptop" required>
+                    <label for="targetAmount">Nominal target (Rp)</label>
+                    <input type="number" id="targetAmount" min="1" step="1" placeholder="Contoh: 5000000" required>
+                    <button type="submit">Simpan Target</button>
+                </form>
+                <div id="targetMessage" class="message" role="status"></div>
+            </div>
+            <div class="card target-result">
+                <h2 id="savedTargetName">Belum ada target</h2>
+                <div class="target-numbers"><strong id="targetProgressText">Rp0</strong><span id="targetGoalText">dari Rp0</span></div>
+                <div class="progress-track"><div id="targetProgressBar" class="progress-bar"></div></div>
+                <p id="targetPercent">Atur target tabunganmu untuk melihat progres.</p>
+            </div>
+        </section>
+
+        <section id="statementView" class="app-view hidden">
+            <div class="card">
+                <h2>Statement</h2>
+                <p>Grafik pemasukan dan pengeluaran setiap bulan.</p>
+                <div class="statement-summary">
+                    <div><span>Total pemasukan</span><strong class="income" id="statementIncome">Rp0</strong></div>
+                    <div><span>Total pengeluaran</span><strong class="expense" id="statementExpense">Rp0</strong></div>
+                    <div><span>Saldo akhir</span><strong id="statementBalance">Rp0</strong></div>
+                </div>
+                <div class="chart-card"><div class="chart-legend"><span><i class="legend-income"></i>Pemasukan</span><span><i class="legend-expense"></i>Pengeluaran</span></div><div id="monthlyChart" class="monthly-chart" role="img" aria-label="Grafik pemasukan dan pengeluaran per bulan"></div></div>
+                <h3 class="statement-history-title">Riwayat transaksi</h3>
+                <div class="table-wrap"><table><thead><tr><th>Tanggal &amp; waktu</th><th>Transaksi</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody id="statementList"></tbody></table></div>
+                <p id="statementEmpty" class="empty">Belum ada transaksi.</p>
+            </div>
+        </section>
     </section>
-
 </div>
 
     <a class="tiktok-float" href="https://www.tiktok.com/@noerekk?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi TikTok">
